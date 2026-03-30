@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petroleum AI Assistant</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ─── Sidebar ──────────────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>
+                <span class="icon">&#9954;</span>
+                Petroleum AI
+            </h1>
+            <p>Senior Petroleum Engineering Expert</p>
+        </div>
+
+        <!-- File upload area -->
+        <div class="upload-section">
+            <h3>Upload Files</h3>
+            <div class="upload-dropzone" id="dropzone">
+                <div class="upload-icon">&#128206;</div>
+                <p>Drop files here or click to browse</p>
+                <span class="formats">PDF, Images, CSV, Excel (max 50 MB)</span>
+            </div>
+            <input type="file" class="upload-input" id="fileInput"
+                   accept=".pdf,.png,.jpg,.jpeg,.gif,.bmp,.csv,.xlsx,.xls" multiple>
+        </div>
+
+        <!-- Uploaded file list -->
+        <div class="file-list" id="fileList"></div>
+
+        <!-- Report download buttons -->
+        <div class="sidebar-footer">
+            <button id="downloadPdf" title="Download PDF Report">
+                &#128196; PDF Report
+            </button>
+            <button id="downloadExcel" title="Download Excel Report">
+                &#128202; Excel Report
+            </button>
+        </div>
+    </aside>
+
+    <!-- ─── Main Chat Area ───────────────────────────────────────────────── -->
+    <main class="main-area">
+        <div class="top-bar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">&#9776;</button>
+            <h2>Chat</h2>
+            <span class="session-info" id="sessionInfo">New Session</span>
+        </div>
+
+        <!-- Message list -->
+        <div class="messages-container" id="messagesContainer">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">&#9954;</div>
+                <h2>Petroleum AI Assistant</h2>
+                <p>
+                    Ask any petroleum or gas engineering question.
+                    Upload PDFs, images, or data files for expert analysis.
+                    I respond in English, French, or Arabic.
+                </p>
+
+                <!-- Quick-start prompt buttons -->
+                <div class="quick-prompts">
+                    <button class="quick-prompt"
+                            data-prompt="What are the main causes of casing failure in deep wells?">
+                        Casing Failure Analysis
+                    </button>
+                    <button class="quick-prompt"
+                            data-prompt="Explain the difference between primary and secondary cementing operations.">
+                        Cementing Operations
+                    </button>
+                    <button class="quick-prompt"
+                            data-prompt="What are the key parameters to monitor during a well test (DST)?">
+                        Well Testing (DST)
+                    </button>
+                    <button class="quick-prompt"
+                            data-prompt="Describe the main EOR methods and their applicability criteria.">
+                        EOR Methods
+                    </button>
+                    <button class="quick-prompt"
+                            data-prompt="Quels sont les principaux risques lors du forage en haute pression haute temp&eacute;rature (HPHT)?">
+                        HPHT Drilling (FR)
+                    </button>
+                    <button class="quick-prompt"
+                            data-prompt="&#1605;&#1575; &#1607;&#1610; &#1571;&#1607;&#1605; &#1591;&#1585;&#1602; &#1578;&#1581;&#1587;&#1610;&#1606; &#1573;&#1606;&#1578;&#1575;&#1580; &#1575;&#1604;&#1570;&#1576;&#1575;&#1585; &#1575;&#1604;&#1606;&#1601;&#1591;&#1610;&#1577;&#1567;">
+                        Well Optimization (AR)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat input -->
+        <div class="input-bar">
+            <div class="input-wrapper">
+                <textarea id="queryInput"
+                          placeholder="Ask a petroleum engineering question..."
+                          rows="1"></textarea>
+                <button class="send-btn" id="sendBtn" title="Send" aria-label="Send message">&#10148;</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
